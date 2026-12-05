@@ -27,7 +27,7 @@ src/main/resources/com/calculator/calculator/
 - `Calculator.java` starts the JavaFX application and loads the FXML layout.
 - `FXMLDocumentController.java` handles the four arithmetic actions.
 - `FXMLDocument.fxml` defines the window, input fields, result field, labels, and buttons.
-- `module_calc.java` declares the JavaFX module requirements.
+- `module_calc.java` contains the module declaration, but its checked-in filename is not the standard `module-info.java` required for a Java module descriptor.
 
 ## Requirements
 
@@ -51,7 +51,12 @@ The JavaFX Maven plugin is configured with the application entry point, so the i
 mvn clean javafx:run
 ```
 
-> Note: the current `pom.xml` sets the Maven compiler `source` and `target` values to `0`. Modern Maven/JDK combinations may reject that configuration. Correcting the compiler level is a separate code/build change and is intentionally outside this documentation-only update.
+The current `main` branch is not expected to complete this command on a conforming modern JDK because two checked-in build settings need correction:
+
+1. `pom.xml` sets the Maven compiler `source` and `target` values to `0`.
+2. The module declaration is stored in `src/main/java/module_calc.java` instead of the required `src/main/java/module-info.java` path.
+
+[Draft PR #2](https://github.com/T4N3V/FXML_calc/pull/2) proposes both build-metadata corrections and a JDK 18 Maven check. It is unmerged, so those changes are not part of the default branch and this README does not claim that the application currently runs from a fresh `main` checkout.
 
 ## Usage
 
@@ -66,11 +71,13 @@ No screenshot asset is currently stored in the repository. A real application sc
 
 ## Testing
 
-The Maven file declares JUnit 5 dependencies, but the repository currently contains no test sources. After tests are added, they can be run with:
+The Maven file declares JUnit 5 dependencies, but the repository currently contains no test sources or CI workflow on `main`. After the build metadata is corrected, the intended test command is:
 
 ```bash
 mvn test
 ```
+
+Draft PR #2 runs that command with JDK 18, but with no test sources it checks dependency resolution, compilation, and test discovery rather than calculator behavior. No runtime or arithmetic test result is claimed for the current default branch.
 
 ## Current limitations
 
@@ -78,8 +85,9 @@ mvn test
 - Division by zero follows Java floating-point behavior and is not reported with a custom message.
 - The result field remains editable.
 - There are no automated tests.
-- The compiler level in `pom.xml` needs to be corrected before command-line builds are portable across modern JDKs.
+- The compiler level in `pom.xml` and the module descriptor filename both need correction before command-line builds are portable across modern JDKs.
+- The default branch has no CI workflow.
 
 ## Repository status
 
-This is a compact educational JavaFX example rather than a packaged production application. The repository includes source code, the FXML layout, Maven configuration, and generated files under `target/`; it does not currently include releases, packaged installers, automated tests, or screenshots.
+This is a compact educational JavaFX example rather than a packaged production application. The repository includes source code, the FXML layout, Maven configuration, and generated files under `target/`; it does not currently include releases, packaged installers, automated tests, screenshots, or CI on the default branch.
